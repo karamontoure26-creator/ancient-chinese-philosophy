@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конфуций и его учение</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .presentation-container {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            overflow-y: auto;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .slide-title {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #f1c40f;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .slide-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            color: #ecf0f1;
+        }
+        
+        .slide-content {
+            max-width: 900px;
+            font-size: 1.4rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        
+        .slide-content-center {
+            max-width: 900px;
+            font-size: 1.4rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .slide-list {
+            list-style: none;
+            max-width: 900px;
+            text-align: left;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+        
+        .slide-list li {
+            margin-bottom: 15px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .slide-list li:before {
+            content: "•";
+            color: #f1c40f;
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+        }
+        
+        .big-quote {
+            font-size: 2.2rem;
+            color: #f1c40f;
+            font-style: italic;
+            margin: 40px 0;
+            padding: 20px;
+            border-left: 4px solid #f1c40f;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            text-align: center;
+            max-width: 900px;
+        }
+        
+        .two-columns {
+            display: flex;
+            gap: 40px;
+            max-width: 900px;
+            margin-top: 30px;
+        }
+        
+        .column {
+            flex: 1;
+            padding: 30px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .good-column {
+            border-top: 4px solid #2ecc71;
+        }
+        
+        .bad-column {
+            border-top: 4px solid #e74c3c;
+        }
+        
+        .column-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #f1c40f;
+        }
+        
+        .column-content {
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        
+        .navigation {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 100;
+        }
+        
+        .nav-btn {
+            padding: 15px 30px;
+            background: rgba(241, 196, 15, 0.8);
+            color: #2c3e50;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            background: #f1c40f;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .slide-number {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .image-placeholder {
+            width: 300px;
+            height: 200px;
+            margin: 30px auto;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .image-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        
+        .image-caption {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .formula-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            font-size: 1.3rem;
+            font-style: italic;
+            border-left: 4px solid #f1c40f;
+            max-width: 900px;
+        }
+        
+        .highlight {
+            background: rgba(241, 196, 15, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 3px solid #f1c40f;
+        }
+        
+        @media (max-width: 768px) {
+            .slide-title {
+                font-size: 2.2rem;
+            }
+            
+            .slide-content {
+                font-size: 1.2rem;
+            }
+            
+            .big-quote {
+                font-size: 1.6rem;
+            }
+            
+            .two-columns {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .slide {
+                padding: 20px;
+                justify-content: flex-start;
+                padding-top: 60px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="presentation-container">
+        
+        <!-- Слайд 1: Титульный слайд -->
+        <div class="slide active" id="slide1">
+            <h1 class="slide-title">Конфуций и его учение</h1>
+            <div class="slide-subtitle">551–479 гг. до н.э.</div>
+
+
+            <div class="image-placeholder">
+                <img src="images/image4.jpg" alt="Описание" style="width: 300px; height: 200px; border-radius: 10px; object-fit: cover;">
+                <div>Портрет Конфуция</div>
+                <div class="image-caption">Великий китайский философ</div>
+            </div>
+            
+            
+            <div class="slide-content-center">
+                Доклад и презентация о великом китайском философе
+            </div>
+            
+            <div class="navigation">
+                <button class="nav-btn" onclick="nextSlide()">Следующий слайд →</button>
+            </div>
+            <div class="slide-number">Слайд 1/8</div>
+        </div>
+        
+        <!-- Слайд 2: Кто такой Конфуций? -->
+        <div class="slide" id="slide2">
+            <h2 class="slide-title">Кто такой Конфуций?</h2>
+            
+            <div class="slide-content">
+                Конфуций — великий китайский философ. Он жил с 551 по 479 год до нашей эры. 
+                В это время в Китае была борьба между разными царствами. 
+                Конфуций хотел найти путь к миру и стабильности.
+            </div>
+            
+            <div class="image-placeholder">
+                <i class="fas fa-map"></i>
+                <div>Карта древнего Китая</div>
+                <div class="image-caption">Эпоха "Весны и Осени"</div>
+            </div>
+            
+            <ul class="slide-list">
+                <li>Великий китайский философ</li>
+                <li>Жил в эпоху войн между царствами</li>
+                <li>Искал путь к стабильности и порядку</li>
+            </ul>
+            
+            <div class="navigation">
+                <button class="nav-btn" onclick="prevSlide()">← Назад</button>
+                <button class="nav-btn" onclick="nextSlide()">Вперед →</button>
+            </div>
+            <div class="slide-number">Слайд 2/8</div>
+        </div>
+        
+        <!-- Слайд 3: Главная идея -->
+        <div class="slide" id="slide3">
+            <h2 class="slide-title">Главная идея: Этикa и Воспитание</h2>
+            
+            <div class="slide-content">
+                Для Конфуция самое важное — это правильное поведение человека. 
+                В центре его философии — понятие «гуманность» (жэнь). 
+                Это основной закон отношений между людьми.
+            </div>
+            
+            <div class="big-quote">
+                «Чего не желаешь себе, того не делай и другим»
+            </div>
+            
+            <div class="slide-content">
+                Конфуций сформулировал это простое правило. Позже это назвали 
+                <strong>«золотым правилом нравственности»</strong>.
+            </div>
+            
+            <div class="image-placeholder" style="margin-top: 20px;">
+                <i class="fas fa-handshake"></i>
+                <div>Гуманность (жэнь)</div>
+                <div class="image-caption">Основное понятие философии Конфуция</div>
+            </div>
+            
+            <div class="navigation">
+                <button class="nav-btn" onclick="prevSlide()">← Назад</button>
+                <button class="nav-btn" onclick="nextSlide()">Вперед →</button>
+            </div>
+            <div class="slide-number">Слайд 3/8</div>
+        </div>
+        
+        <!-- Слайд 4: Два типа людей -->
+        <div class="slide" id="slide4">
+            <h2 class="slide-title">Благородный муж и маленький человек</h2>
+            
+            <div class="slide-content">
+                Конфуций говорил о двух типах людей:
+            </div>
+            
+            <div class="two-columns">
+                <div class="column good-column">
+                    <h3 class="column-title">«Благородный муж»</h3>
+                    <div class="column-content">
+                        <p><strong>Это идеальный человек</strong></p>
+                        <p>Он честный, справедливый, верный</p>
+                        <p>Занимает высокое положение в обществе</p>
+                        <p>Руководствуется чувством долга</p>
+                    </div>
+                    <div class="image-placeholder" style="width: 100%; height: 80px; margin-top: 20px;">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                </div>
+                
+                <div class="column bad-column">
+                    <h3 class="column-title">«Маленький человек»</h3>
+                    <div class="column-content">
+                        <p><strong>Это его противоположность</strong></p>
+                        <p>Думает только о своей личной выгоде</p>
+                        <p>Занимает низкое положение</p>
+                        <p>Не думает о морали</p>
+                    </div>
+                    <div class="image-placeholder" style="width: 100%; height: 80px; margin-top: 20px;">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slide-content" style="margin-top: 30px;">
+                Конфуций сравнивал этих двух типов людей, чтобы показать, 
+                каким должен быть идеальный человек в обществе.
+            </div>
+            
+            <div class="navigation">
+                <button class="nav-btn" onclick="prevSlide()">← Назад</button>
+                <button class="nav-btn" onclick="nextSlide()">Вперед →</button>
+            </div>
+            <div class="slide-number">Слайд 4/8</div>
+        </div>
+        
+        <!-- Слайд 5: Учение о государстве -->
+        <div class="slide" id="slide5">
+            <h2 class="slide-title">Учение о государстве</h2>
+            
+            <div class="slide-content">
+                Конфуций считал, что государство — это большая семья. 
+                Правитель должен быть как хороший отец: подавать пример и заботиться о народе.
+            </div>
+            
+            <div class="formula-box">
+                «Государь должен быть государем, подданный — подданным, отец — отцом, сын — сыном»
+            </div>
+            
+            <div class="slide-content">
+                Это краткая формула его учения. Все в обществе должны знать своё место и обязанности.
+            </div>
+            
+            <div class="highlight">
+                <p><strong>Ключевые принципы:</strong></p>
+                <ul class="slide-list">
+                    <li>Правитель — нравственный пример для народа</li>
+                    <li>Управление влияет на общественные нравы</li>
+                    <li>Каждый знает своё место в обществе</li>
+                </ul>
+            </div>
+            
+            <div class="image-placeholder">
+                <i class="fas fa-landmark"></i>
+                <div>Государство как семья</div>
+            </div>
+            
+            <div class="navigation">
+                <button class="nav-btn" onclick="prevSlide()">← Назад</button>
+                <button class="nav-btn" onclick="nextSlide()">Вперед →</button>
+            </div>
+            <div class="slide-number">Слайд 5/8</div>
+        </div>
+        
+        <!-- Слайд 6: Значение Конфуция -->
+        <div class="slide" id="slide6">
+            <h2 class="slide-title">Значение Конфуция</h2>
+            
+            <div class="slide-content">
+                Учение Конфуция сыграло огромную роль в истории Китая.
+            </div>
+            
+            <ul class="slide-list">
+                <li>Помогло объединить китайское общество</li>
+                <li>Стало основой государственной идеологии Китая</li>
+                <li>Использовалось более двух тысяч лет</li>
+                <li>Влияло на культуру, образование и политику</li>
+            </ul>
+            
+            <div class="highlight">
+                Конфуцианство стало официальной идеологией при династии Хань 
+                и оставалось таковой до начала XX века.
+            </div>
+            
+            <div class="image-placeholder">
+                <i class="fas fa-history"></i>
+                <div>Историческое влияние</div>
+                <div class="image-caption">2000+ лет влияния на Китай</div>
+            </div>
+            
+            <div class="navigation">
+                <button class="nav-btn" onclick="prevSlide()">← Назад</button>
+                <button class="nav-btn" onclick="nextSlide()">Вперед →</button>
+            </div>
+            <div class="slide-number">Слайд 6/8</div>
+        </div>
+        
+        <!-- Слайд 7: Презентация слайд 1-5 -->
+        <div class="slide" id="slide7">
+            <h2 class="slide-title">Презентация: 5 слайдов</h2>
+            <div class="slide-subtitle">Краткая версия </div>
+            
+            <div class="slide-content">
+                <p><strong>Слайд 1:</strong> Конфуций и его учение (551–479 гг. до н.э.) + фото</p>
+                <p><strong>Слайд 2:</strong> Кто такой Конфуций? (3 пункта + карта)</p>
+                <p><strong>Слайд 3:</strong> Главное правило — «Гуманность» (цитата)</p>
+                <p><strong>Слайд 4:</strong> Два типа людей (сравнение в таблице)</p>
+                <p><strong>Слайд 5:</strong> Учение о государстве и Значение</p>
+            </div>
+            
+            <div class="big-quote" style="font-size: 1.8rem;">
+                «Чего не желаешь себе, того не делай другим»
+            </div>
+            
+            <div class="slide-content-center" style="margin-top: 30px;">
+                <p><strong>Основная идея:</strong> Гармония через нравственность и знание своего места в обществе</p>
+            </div>
+            
+            <div class="navigation">
+                <button class="nav-btn" onclick="prevSlide()">← Назад</button>
+                <button class="nav-btn" onclick="nextSlide()">Вперед →</button>
+            </div>
+            <div class="slide-number">Слайд 7/8</div>
+        </div>
+        
+        <!-- Слайд 8: Выводы -->
+        <div class="slide" id="slide8">
+            <h2 class="slide-title">Выводы</h2>
+            
+            <div class="slide-content">
+                <p><strong>Конфуций создал систему ценностей, которая:</strong></p>
+                <ul class="slide-list">
+                    <li>Даёт правила поведения человека в обществе</li>
+                    <li>Показывает важность образования и воспитания</li>
+                    <li>Объясняет, как достичь гармонии в государстве</li>
+                    <li>Создала основу китайской цивилизации на тысячелетия</li>
+                </ul>
+            </div>
+            
+            <div class="formula-box">
+                Учение Конфуция — это поиск гармонии между человеком и обществом 
+                через нравственность, долг и знание своего места.
+            </div>
+            
+            <div class="highlight">
+                <p><strong>Актуальность сегодня:</strong> Идеи Конфуция о гуманности, 
+                уважении к старшим и важности образования остаются важными 
+                в современном мире.</p>
+            </div>
+            
+            <div class="image-placeholder">
+                <i class="fas fa-globe-asia"></i>
+                <div>Влияние на мир</div>
+                <div class="image-caption">Конфуцианство в современной культуре</div>
+            </div>
+            
+            <div class="navigation">
+                <button class="nav-btn" onclick="prevSlide()">← Назад</button>
+                <button class="nav-btn" onclick="restartPresentation()">Начать сначала</button>
+            </div>
+            <div class="slide-number">Слайд 8/8</div>
+        </div>
+        
+    </div>
+    
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 8;
+        
+        function showSlide(slideNumber) {
+            // Скрыть все слайды
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            // Показать нужный слайд
+            const currentSlideElement = document.getElementById(`slide${slideNumber}`);
+            if (currentSlideElement) {
+                currentSlideElement.classList.add('active');
+            }
+            
+            currentSlide = slideNumber;
+        }
+        
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                showSlide(currentSlide + 1);
+            }
+        }
+        
+        function prevSlide() {
+            if (currentSlide > 1) {
+                showSlide(currentSlide - 1);
+            }
+        }
+        
+        function restartPresentation() {
+            showSlide(1);
+        }
+        
+        // Управление клавиатурой
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight' || event.key === ' ') {
+                nextSlide();
+            } else if (event.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+        
+        // Инициализация первого слайда
+        showSlide(1);
+    </script>
+</body>
+</html>
